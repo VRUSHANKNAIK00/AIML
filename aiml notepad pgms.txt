@@ -1,0 +1,610 @@
+# INTRODUCTION TO PROGRAMMING (Variables, Loops, Functions)
+
+
+print("1. Introduction to Programming\n")
+
+# Variables
+name = "Virat"
+age = 18
+
+print("Hello,", name)
+print("Age:", age)
+
+1.
+
+# Function Example
+def greet(student_name):
+    return f"Welcome to AI class, {student_name}!"
+
+print(greet(name))
+
+# Loop Example
+print("\nNumbers from 1 to 5 using loop:")
+for i in range(1, 6):
+    print(i)
+
+
+# LINEAR ALGEBRA (Vectors & Matrices)
+
+import numpy as np
+
+print("\n2. Linear Algebra Demonstration")
+
+# Vector
+vector_a = np.array([1, 2, 3])
+vector_b = np.array([4, 5, 6])
+
+print("Vector A:", vector_a)
+print("Vector B:", vector_b)
+
+# Dot Product
+dot_product = np.dot(vector_a, vector_b)
+print("Dot Product:", dot_product)
+
+# Matrix multiplication
+matrix_a = np.array([[1, 2],
+                     [3, 4]])
+
+matrix_b = np.array([[5, 6],
+                     [7, 8]])
+
+matrix_result = np.dot(matrix_a, matrix_b)
+
+print("Matrix Multiplication Result:\n", matrix_result)
+
+
+# PROBABILITY & STATISTICS
+
+print("\n3. Probability & Statistics")
+
+data = np.array([10, 20, 30, 40, 50])
+
+mean = np.mean(data)
+variance = np.var(data)
+std_dev = np.std(data)
+
+print("Data:", data)
+print("Mean:", mean)
+print("Variance:", variance)
+print("Standard Deviation:", std_dev)
+
+# Probability Example (Coin Toss Simulation)
+import random
+
+heads = 0
+tails = 0
+
+for _ in range(1000):
+    toss = random.choice(["H", "T"])
+    if toss == "H":
+        heads += 1
+    else:
+        tails += 1
+
+print("\nCoin Toss Probability (1000 trials)")
+print("Heads Probability:", heads/1000)
+print("Tails Probability:", tails/1000)
+
+
+# In[ ]:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2.
+# Function derivative-gradient
+def gradient(x):
+    return 2 * (x - 3)
+
+# Initialize parameters
+x = 0              # Starting point
+learning_rate = 0.1
+iterations = 20
+
+print("Initial x:", x)
+
+# Gradient Descent Loop
+for i in range(iterations):
+    grad = gradient(x)
+    x = x - learning_rate * grad
+    #print(x)
+    print(f"Iteration {i+1}: x = {x:.4f}")
+
+print("\nFinal value of x (approximate minimum):", round(x, 4))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+3.
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Dataset
+X = np.array([1, 2, 3, 4, 5])
+Y = np.array([2, 4, 6, 8, 10])
+
+# Initialize parameters
+m = 0   # slope
+b = 0   # intercept
+
+learning_rate = 0.01
+iterations = 100
+
+n = len(X)
+
+# Training using Gradient Descent
+for i in range(iterations):
+
+    # Predicted output
+    Y_pred = m * X + b
+    #print(Y_pred)
+
+    # Compute gradients
+    dm = (-2/n) * sum(X * (Y - Y_pred))
+    db = (-2/n) * sum(Y - Y_pred)
+
+    # Update parameters
+    m = m - learning_rate * dm
+    b = b - learning_rate * db
+
+    if i % 10 == 0:
+        print(f"Iteration {i}: m = {m:.4f}, b = {b:.4f}")
+
+print("\nFinal parameters:")
+print("Slope (m):", round(m,4))
+print("Intercept (b):", round(b,4))
+
+# Plot result
+plt.figure()
+plt.scatter(X, Y)
+plt.plot(X, m*X + b)
+plt.xlabel("X")
+plt.ylabel("Y")
+plt.title("Linear Regression using Gradient Descent")
+plt.show()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+4.
+
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.pipeline import make_pipeline
+
+# Create simple dataset
+np.random.seed(0)
+X = np.linspace(0, 10, 20).reshape(-1, 1)
+print(X)
+y = np.sin(X).ravel() + np.random.normal(0, 0.2, 20)
+
+# Different model complexities
+degrees = [1, 3, 10]
+
+plt.figure(figsize=(15,4))
+
+for i, degree in enumerate(degrees):
+    
+    model = make_pipeline(
+        PolynomialFeatures(degree),
+        LinearRegression()
+    )
+    
+    model.fit(X, y)
+    X_test = np.linspace(0, 10, 100).reshape(-1, 1)
+    y_pred = model.predict(X_test)
+    
+    plt.subplot(1,3,i+1)
+    plt.scatter(X, y)
+    plt.plot(X_test, y_pred)
+    plt.title(f"Degree {degree}")
+
+plt.tight_layout()
+plt.show()
+
+
+# # Degree 1 → High Bias (Underfitting)
+# 
+# Straight line → Cannot capture curve
+# 
+# Degree 3 → Good Fit
+# 
+# Matches curve properly
+# 
+# Degree 10 → High Variance (Overfitting)
+# 
+# Too wiggly → Fits noise
+
+# In[ ]:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+5.
+import numpy as np
+
+from sklearn import datasets
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.svm import SVC
+from sklearn.naive_bayes import GaussianNB
+
+# Load dataset
+iris = datasets.load_iris()
+
+X = iris.data
+y = iris.target
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+# Models
+models = {
+    "Logistic Regression": LogisticRegression(max_iter=200),
+    "Decision Tree": DecisionTreeClassifier(),
+    "SVM": SVC(),
+    "Naive Bayes": GaussianNB()
+}
+
+# Train and evaluate
+for name, model in models.items():
+
+    model.fit(X_train, y_train)
+
+    y_pred = model.predict(X_test)
+
+    acc = accuracy_score(y_test, y_pred)
+
+    print(name, "Accuracy:", round(acc * 100, 2), "%")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+6.
+A
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+
+X = np.array([
+    [1, 2], [1.5, 1.8], [5, 8],
+    [8, 8], [1, 0.6], [9, 11]
+])
+
+kmeans = KMeans(n_clusters=2, random_state=0)
+kmeans.fit(X)
+
+labels = kmeans.labels_
+centroids = kmeans.cluster_centers_
+
+
+plt.scatter(X[:, 0], X[:, 1], c=labels, cmap='viridis')
+plt.scatter(centroids[:, 0], centroids[:, 1], s=200, c='red')
+plt.title("K-Means Clustering")
+plt.show()
+
+
+6
+B
+from scipy.cluster.hierarchy import dendrogram, linkage
+from sklearn.cluster import AgglomerativeClustering
+
+linked = linkage(X, method='ward')
+
+plt.figure(figsize=(6,4))
+dendrogram(linked)
+plt.title("Dendrogram")
+plt.show()
+
+# Apply hierarchical clustering
+hc = AgglomerativeClustering(n_clusters=2)
+labels = hc.fit_predict(X)
+
+# Plot clusters
+plt.scatter(X[:, 0], X[:, 1], c=labels, cmap='rainbow')
+plt.title("Hierarchical Clustering")
+plt.show()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+7.
+import numpy as np
+
+# data
+x = np.array([0, 1, 2,3,2])
+y = np.array([0, 0, 1, 1,2])
+
+# weight
+w = 0.5
+
+# sigmoid
+sig = lambda x: 1/(1+np.exp(-x))
+
+# training
+for i in range(1000):
+    z = x * w
+    y_hat = sig(z)
+
+    error = y - y_hat
+
+    # backprop (update weight)
+    w += 0.1 * np.sum(error)
+
+print("Final weight:", w)
+print("Predictions:", sig(x * w))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+8.
+import tensorflow as tf
+from tensorflow.keras import layers, models
+import matplotlib.pyplot as plt
+
+# Load dataset
+(x_train, y_train), (x_test, y_test) = tf.keras.datasets.mnist.load_data()
+
+# Normalize (0–255 → 0–1)
+x_train = x_train / 255.0
+x_test = x_test / 255.0
+
+# Reshape for CNN (add channel dimension)
+x_train = x_train.reshape(-1, 28, 28, 1)
+x_test = x_test.reshape(-1, 28, 28, 1)
+
+model = models.Sequential()
+
+# Convolution Layer
+model.add(layers.Conv2D(32, (3, 3), activation='relu', input_shape=(28, 28, 1)))
+
+# Pooling Layer
+model.add(layers.MaxPooling2D((2, 2)))
+
+# Another Conv Layer
+model.add(layers.Conv2D(64, (3, 3), activation='relu'))
+
+# Another Pooling Layer
+model.add(layers.MaxPooling2D((2, 2)))
+
+# Flatten Layer
+model.add(layers.Flatten())
+
+# Fully Connected Layer
+model.add(layers.Dense(64, activation='relu'))
+
+# Output Layer (10 classes)
+model.add(layers.Dense(10, activation='softmax'))
+
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])
+			  
+history = model.fit(x_train, y_train, epochs=5, validation_data=(x_test, y_test))
+
+test_loss, test_acc = model.evaluate(x_test, y_test)
+print("Test Accuracy:", test_acc)
+
+plt.plot(history.history['accuracy'], label='Training Accuracy')
+plt.plot(history.history['val_accuracy'], label='Validation Accuracy')
+plt.legend()
+plt.show()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+9.
+# Import libraries
+import numpy as np
+import tensorflow as tf
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import SimpleRNN, Dense, Embedding
+from tensorflow.keras.preprocessing.text import Tokenizer
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+
+# Sample dataset
+sentences = [
+    "I love machine learning",
+    "Deep learning is powerful",
+    "AI is the future",
+    "I hate bugs",
+    "Debugging is frustrating",
+    "I hate programming"
+]
+
+# Labels (1 = Positive, 0 = Negative)
+labels = np.array([1, 1, 1, 0, 0,0])
+
+# Tokenization
+tokenizer = Tokenizer()
+tokenizer.fit_on_texts(sentences)
+sequences = tokenizer.texts_to_sequences(sentences)
+print(sequences)
+
+# Padding sequences
+max_len = max(len(seq) for seq in sequences)
+X = pad_sequences(sequences, maxlen=max_len, padding='post')
+print(X)
+
+# Build RNN model
+model = Sequential([
+    Embedding(input_dim=100, output_dim=8, input_length=max_len),
+    SimpleRNN(16, activation='tanh'),
+    Dense(1, activation='sigmoid')
+])
+
+# Compile model
+model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
+              loss='binary_crossentropy',
+              metrics=['accuracy'])
+
+# Train model
+model.fit(X, labels, epochs=20, verbose=1)
+
+# Test prediction
+test_sentence = ["I hate coding"]
+test_seq = tokenizer.texts_to_sequences(test_sentence)
+test_pad = pad_sequences(test_seq, maxlen=max_len, padding='post')
+
+prediction = model.predict(test_pad)
+print("Prediction:", prediction)
+
